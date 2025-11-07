@@ -20,12 +20,12 @@ router.get('/users', async (req, res, next) => {
 });
 router.post('/users', async (req, res, next) => {
   try {
-    const { name, email, password, role = 'customer', phone } = req.body;
+    const { name, email, password, role = 'resident', phone } = req.body;
     if (!name || !email || !password) {
       res.status(400);
       throw new Error('name, email, password are required');
     }
-    if (!['admin', 'customer'].includes(role)) {
+    if (!['admin', 'resident'].includes(role)) {
       res.status(400);
       throw new Error('Invalid role');
     }

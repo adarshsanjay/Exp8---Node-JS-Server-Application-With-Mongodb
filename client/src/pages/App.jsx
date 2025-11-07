@@ -3,36 +3,59 @@ import React from 'react';
 export default function App() {
   return (
     <main className="container py-5">
-      <div className="row align-items-center g-4">
-        <div className="col-lg-7">
-          <h1 className="page-title display-5 mb-3">AutoCare+ — Premium Vehicle Service</h1>
-          <p className="lead muted">Book appointments, track service status, and manage your garage with a clean, fast interface.</p>
-          <div className="d-flex gap-2 mt-3">
-            <a href="/login/user" className="btn btn-primary btn-lg">Get Started</a>
-            <a href="/register" className="btn btn-outline-light btn-lg">Create Account</a>
+      {/* Hero Section */}
+      <div className="hero-section">
+        <h1 className="hero-title mb-4">Apartment Maintenance Portal</h1>
+        <p className="hero-subtitle">
+          Streamline your apartment maintenance billing. Manage bills, track payments, and stay on top of your finances with ease.
+        </p>
+        <div className="d-flex gap-3 justify-content-center flex-wrap mt-4">
+          <a href="/login/user" className="btn btn-primary btn-lg px-4 py-3">
+            <i className="bi bi-box-arrow-in-right me-2"></i>
+            Resident Login
+          </a>
+          <a href="/register" className="btn btn-outline-light btn-lg px-4 py-3">
+            <i className="bi bi-person-plus me-2"></i>
+            Register as Resident
+          </a>
+          <a href="/login/admin" className="btn btn-outline-light btn-lg px-4 py-3">
+            <i className="bi bi-shield-lock me-2"></i>
+            Admin Login
+          </a>
+        </div>
+      </div>
+
+      {/* Features Section */}
+      <div className="row g-4 mt-5">
+        <div className="col-md-4">
+          <div className="feature-card">
+            <div className="feature-icon">🏠</div>
+            <h4 className="mb-3">Apartment Management</h4>
+            <p className="muted">
+              View your apartment details, track occupancy, and manage resident information all in one place.
+            </p>
           </div>
         </div>
-        <div className="col-lg-5">
-          <div className="card card-shadow overflow-hidden mb-3">
-            <img
-              alt="yellow Lamborghini"
-              src="https://images.unsplash.com/photo-1551522435-a13afa10f103?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2FyJTIwZ2FyYWdlfGVufDB8fDB8fHww&fm=jpg&q=60&w=3000"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-              style={{ maxHeight: 240, objectFit: 'cover', width: '100%' }}
-            />
+        <div className="col-md-4">
+          <div className="feature-card">
+            <div className="feature-icon">💰</div>
+            <h4 className="mb-3">Bill Management</h4>
+            <p className="muted">
+              Create and manage maintenance bills with detailed breakdowns of charges including water, electricity, and parking.
+            </p>
           </div>
-          <div className="card card-shadow overflow-hidden">
-            <img
-              alt="sports car night"
-              src="https://img.freepik.com/free-photo/car-being-taking-care-workshop_23-2149580532.jpg?semt=ais_hybrid&w=740&q=80"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-              style={{ maxHeight: 240, objectFit: 'cover', width: '100%' }}
-            />
+        </div>
+        <div className="col-md-4">
+          <div className="feature-card">
+            <div className="feature-icon">💳</div>
+            <h4 className="mb-3">Payment Tracking</h4>
+            <p className="muted">
+              Make payments online, track payment history, and receive instant updates on bill status and due dates.
+            </p>
           </div>
         </div>
       </div>
+
     </main>
   );
 }

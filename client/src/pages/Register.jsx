@@ -9,7 +9,7 @@ export default function Register() {
   async function submit(e){
     e.preventDefault(); setMessage('');
     try{
-      const res = await fetch('${import.meta.env.VITE_API_URL}/api/auth/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(form)});
+      const res = await fetch(`${API_BASE_URL}/api/auth/register`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(form)});
       const data = await res.json();
       if(!res.ok) throw new Error(data.message || 'Failed to register');
       // Save token and user, go to client dashboard
@@ -25,21 +25,72 @@ export default function Register() {
   }
   return (
     <main className="container py-5" style={{ maxWidth: 560 }}>
+      <div className="text-center mb-4">
+        <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>✨</div>
+        <h1 className="page-title mb-2">Create Your Account</h1>
+        <p className="muted">Register as a new resident</p>
+      </div>
       <div className="card card-shadow">
         <div className="card-body p-4">
-          <h2 className="mb-3">Create your account</h2>
           <form onSubmit={submit}>
-            <div className="mb-3"><label className="form-label">Name</label><input className="form-control" value={form.name} onChange={e=>setForm({...form, name:e.target.value})}/></div>
-            <div className="mb-3"><label className="form-label">Email</label><input className="form-control" value={form.email} onChange={e=>setForm({...form, email:e.target.value})}/></div>
+            <div className="mb-3">
+              <label className="form-label">Full Name</label>
+              <input 
+                className="form-control" 
+                value={form.name} 
+                onChange={e=>setForm({...form, name:e.target.value})}
+                placeholder="John Doe"
+                required
+              />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Email Address</label>
+              <input 
+                type="email"
+                className="form-control" 
+                value={form.email} 
+                onChange={e=>setForm({...form, email:e.target.value})}
+                placeholder="john@example.com"
+                required
+              />
+            </div>
             <div className="mb-3">
               <label className="form-label">Password</label>
-              <input type="password" className="form-control" value={form.password} onChange={e=>setForm({...form, password:e.target.value})}/>
+              <input 
+                type="password" 
+                className="form-control" 
+                value={form.password} 
+                onChange={e=>setForm({...form, password:e.target.value})}
+                placeholder="Minimum 6 characters"
+                required
+                minLength={6}
+              />
               <div className="form-text">Minimum 6 characters. Use letters and numbers for better security.</div>
             </div>
-            <div className="mb-3"><label className="form-label">Phone</label><input className="form-control" value={form.phone} onChange={e=>setForm({...form, phone:e.target.value})}/></div>
-            <button className="btn btn-success" type="submit">Register</button>
+            <div className="mb-4">
+              <label className="form-label">Phone Number</label>
+              <input 
+                type="tel"
+                className="form-control" 
+                value={form.phone} 
+                onChange={e=>setForm({...form, phone:e.target.value})}
+                placeholder="+1234567890"
+              />
+            </div>
+            <button className="btn btn-success w-100 py-2" type="submit">
+              Create Account
+            </button>
           </form>
-          {message && <div className="alert alert-info mt-3">{message}</div>}
+          {message && (
+            <div className={`alert ${message.includes('success') || message.includes('Registered') ? 'alert-success' : 'alert-danger'} mt-3`}>
+              {message}
+            </div>
+          )}
+          <div className="text-center mt-3">
+            <a href="/login/user" className="text-decoration-none">Already have an account? Login</a>
+            <span className="mx-2 muted">|</span>
+            <a href="/" className="text-decoration-none muted">← Back to Home</a>
+          </div>
         </div>
       </div>
     </main>

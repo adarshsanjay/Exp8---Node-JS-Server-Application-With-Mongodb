@@ -9,8 +9,8 @@ import App from './pages/App.jsx';
 import AdminLogin from './pages/AdminLogin.jsx';
 import UserLogin from './pages/UserLogin.jsx';
 import Register from './pages/Register.jsx';
-import AdminDashboard from './pages/admin/AdminDashboard.jsx';
-import ClientDashboard from './pages/client/ClientDashboard.jsx';
+import ApartmentAdminDashboard from './pages/admin/ApartmentAdminDashboard.jsx';
+import ResidentDashboard from './pages/client/ResidentDashboard.jsx';
 
 function getCurrentUser() {
   try {
@@ -40,7 +40,7 @@ function Root() {
     <BrowserRouter>
       <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div className="container-fluid">
-          <Link className="navbar-brand" to="/">AutoCare+</Link>
+          <Link className="navbar-brand" to="/">Apartment Maintenance Portal</Link>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav" aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon"></span>
           </button>
@@ -49,11 +49,11 @@ function Root() {
               {!user && (
                 <>
                   <li className="nav-item"><Link className="nav-link" to="/login/admin">Admin Login</Link></li>
-                  <li className="nav-item"><Link className="nav-link" to="/login/user">User Login</Link></li>
+                  <li className="nav-item"><Link className="nav-link" to="/login/user">Resident Login</Link></li>
                   <li className="nav-item"><Link className="nav-link" to="/register">Register</Link></li>
                 </>
               )}
-              {user && user.role === 'customer' && (
+              {user && user.role === 'resident' && (
                 <>
                   <li className="nav-item"><Link className="nav-link" to="/client">My Dashboard</Link></li>
                   <li className="nav-item"><button className="btn btn-link nav-link" onClick={() => { localStorage.removeItem('token'); localStorage.removeItem('user'); window.location.href = '/'; }}>Logout</button></li>
@@ -74,8 +74,8 @@ function Root() {
         <Route path="/login/admin" element={<AdminLogin />} />
         <Route path="/login/user" element={<UserLogin />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/client/*" element={<RequireRole role="customer"><ClientDashboard /></RequireRole>} />
-        <Route path="/admin/*" element={<RequireRole role="admin"><AdminDashboard /></RequireRole>} />
+        <Route path="/client/*" element={<RequireRole role="resident"><ResidentDashboard /></RequireRole>} />
+        <Route path="/admin/*" element={<RequireRole role="admin"><ApartmentAdminDashboard /></RequireRole>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </BrowserRouter>

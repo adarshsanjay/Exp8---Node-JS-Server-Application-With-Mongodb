@@ -22,7 +22,7 @@ router.post('/register', async (req, res, next) => {
       res.status(400);
       throw new Error('Email already in use');
     }
-    const user = await User.create({ name, email: (email || '').toLowerCase(), password, phone, role: 'customer' });
+    const user = await User.create({ name, email: (email || '').toLowerCase(), password, phone, role: 'resident' });
     const token = signToken(user);
     res.json({ token, user: { id: user._id, name: user.name, email: user.email, role: user.role } });
   } catch (err) {
