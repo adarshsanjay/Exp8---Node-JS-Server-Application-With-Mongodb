@@ -53,3 +53,13 @@ coverage/
 *.pem
 *.key
 
+# Vehicle-related files (keep locally but don't commit to GitHub)
+server/src/models/Vehicle.js
+server/src/models/Appointment.js
+server/src/models/ServiceRecord.js
+server/src/models/Feedback.js
+server/src/utils/resolveVehicle.js
+server/src/routes/clientRoutes.js
+client/src/pages/client/ClientDashboard.jsx
+client/src/pages/admin/AdminDashboard.jsx
+
